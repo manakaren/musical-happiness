@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 
 export const metadata: Metadata = {
-  title: "Hinata Blog",
-  description: "陽だまり日記",
+  title: "Karen Blog",
+  description: "karen日記",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
