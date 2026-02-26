@@ -4,9 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const items = [
-  { href: "/", label: "投稿" },
-  { href: "/new", label: "書く" },
-  { href: "/profile", label: "プロフィール" },
+  { href: "/", label: "投稿" , icon:"🌼"},
+  { href: "/new", label: "書く", icon:"✍️" },
+  { href: "/profile", label: "プロフィール", icon:"🎀" },
 ];
 
 export function Header() {
@@ -14,40 +14,42 @@ export function Header() {
 
   return (
     <header className="container" style={{ paddingTop: 18 }}>
-      <div
-        className="card"
-        style={{
-          padding: 16,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 12,
-          flexWrap: "wrap",
-        }}
-      >
-        <Link href="/" className="pill">
-          ☀️ Hinata Blog
-          <span style={{ color: "var(--muted)", fontWeight: 700, fontSize: 12 }}>陽だまり日記</span>
-        </Link>
+      <div className="card idolCard" style={{ padding: 14, position: "relative" }}>
+        <div className="idolGlow" aria-hidden="true" />
+        <div
+          style={{
+            position: "relative",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 12,
+            flexWrap: "wrap",
+          }}
+        >
+          <Link href="/" className="pill" style={{ borderColor: "rgba(95,211,255,.55)" }}>
+            🩵 Blue Idol Diary
+            <span className="pill mutedPill" style={{ padding: "6px 10px" }}>かれんブルー</span>
+          </Link>
 
-        <nav style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "flex-end" }}>
-          {items.map((it) => {
-            const active = pathname === it.href;
-            return (
-              <Link
-                key={it.href}
-                href={it.href}
-                className="pill"
-                style={{
-                  borderColor: active ? "rgba(255,213,74,.85)" : "rgba(0,0,0,.08)",
-                  background: active ? "rgba(255,213,74,.22)" : "rgba(255,255,255,.75)",
-                }}
-              >
-                {active ? "🌼" : "🫧"} {it.label}
-              </Link>
-            );
-          })}
-        </nav>
+          <nav style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            {items.map((it) => {
+              const active = pathname === it.href;
+              return (
+                <Link
+                  key={it.href}
+                  href={it.href}
+                  className="pill"
+                  style={{
+                    borderColor: active ? "rgba(95,211,255,.75)" : "rgba(25,35,60,.10)",
+                    background: active ? "rgba(95,211,255,.16)" : "rgba(255,255,255,.78)",
+                  }}
+                >
+                  {it.icon} {it.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
       </div>
     </header>
   );
